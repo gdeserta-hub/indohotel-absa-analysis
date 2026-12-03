@@ -1,0 +1,54 @@
+
+== Table 4: inclusion and overlap ==
+  Set                               Records  Relationship
+  dataset_merged.jsonl               14,988  Full corpus; superset of all sets below
+  Annotation sample                   3,000  Drawn from dataset_merged.jsonl
+    gold_final.jsonl                    500  Adjudicated gold set
+      val_gold.jsonl                    100  Subset of gold_final.jsonl
+      test_gold.jsonl                   400  Subset of gold_final.jsonl; disjoint from validation
+    train_silver.jsonl                2,480  Disjoint from gold_final.jsonl
+    excluded_empty_labels.jsonl          20  Disjoint from all labelled files
+
+== Record counts ==
+  [PASS] dataset_merged.jsonl records                               14988
+  [PASS] train_silver.jsonl records                                 2480
+  [PASS] val_gold.jsonl records                                     100
+  [PASS] test_gold.jsonl records                                    400
+  [PASS] gold_final.jsonl records                                   500
+  [PASS] excluded_empty_labels.jsonl records                        20
+  [PASS] released total (2,480+100+400)                             2980
+  [PASS] annotation sample reconstructed (2,980+20)                 3000
+
+== Inclusion and disjointness ==
+  [PASS] val_gold is a subset of gold_final                         True
+  [PASS] test_gold is a subset of gold_final                        True
+  [PASS] val_gold and test_gold are disjoint                        0
+  [PASS] gold_final == val_gold union test_gold                     True
+  [PASS] train_silver and gold_final are disjoint                   0
+  [PASS] excluded and all labelled files are disjoint               0
+  [PASS] labelled records carry text                                True
+
+== Corpus id linkage ==
+  [PASS] labelled records carrying corpus_review_id                 3000
+  [PASS] every corpus_review_id exists in the corpus                0
+  [PASS] linked texts match the corpus record                       0
+
+== Tier flags ==
+  [PASS] every gold record has gold=true, verified=true             True
+  [PASS] no silver record is flagged gold                           False
+
+== Annotation statistics (Section 3) ==
+  [PASS] gold aspect annotations                                    1506
+  [PASS] gold NEGATIF                                               727
+  [PASS] gold POSITIF                                               710
+  [PASS] gold NETRAL                                                69
+  [PASS] silver aspect annotations                                  7338
+  [PASS] silver NETRAL                                              334
+
+== Adjudication (Section 4.4) ==
+  [PASS] (review, aspect) cells                                     3500
+  [PASS] unanimous cells                                            3170
+  [PASS] three-way ties                                             0
+  [PASS] cells corrected from the LLM draft                         275
+
+All checks passed: the release matches every count reported in the article.
